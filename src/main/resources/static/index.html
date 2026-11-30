@@ -1,0 +1,1339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Healthcare Appointment System</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1976d2;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #1976d2;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .edit-btn {
+            background: #388e3c;
+        }
+
+        .delete-btn {
+            background: #d32f2f;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #1976d2;
+            color: white;
+        }
+
+        .dashboard {
+            width: 90%;
+            max-width: 900px;
+            margin: 20px auto;
+            display: flex;
+            gap: 20px;
+        }
+
+        .card {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            margin: 0;
+            color: #1976d2;
+        }
+
+        .card p {
+            font-size: 30px;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        #message {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <h1>Healthcare Appointment System</h1>
+
+
+    <!-- DASHBOARD -->
+
+    <div class="dashboard">
+
+        <div class="card">
+
+            <h3>Doctors</h3>
+
+            <p id="doctorCount">0</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Patients</h3>
+
+            <p id="patientCount">0</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Appointments</h3>
+
+            <p id="appointmentCount">0</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ADD DOCTOR -->
+
+    <div class="container">
+
+        <h2>Add Doctor</h2>
+
+        <label>Doctor Name</label>
+
+        <input
+            type="text"
+            id="doctorName"
+            placeholder="Enter doctor name"
+        >
+
+
+        <label>Specialization</label>
+
+        <input
+            type="text"
+            id="doctorSpecialization"
+            placeholder="Enter specialization"
+        >
+
+
+        <button onclick="addDoctor()">
+            Add Doctor
+        </button>
+
+
+        <p id="doctorMessage"></p>
+
+    </div>
+
+
+    <!-- ADD PATIENT -->
+
+    <div class="container">
+
+        <h2>Add Patient</h2>
+
+        <label>Patient Name</label>
+
+        <input
+            type="text"
+            id="patientName"
+            placeholder="Enter patient name"
+        >
+
+
+        <label>Phone</label>
+
+        <input
+            type="text"
+            id="patientPhone"
+            placeholder="Enter phone number"
+        >
+
+
+        <button onclick="addPatient()">
+            Add Patient
+        </button>
+
+
+        <p id="patientMessage"></p>
+
+    </div>
+
+
+    <!-- BOOK APPOINTMENT -->
+
+    <div class="container">
+
+        <h2>Book Appointment</h2>
+
+
+        <label>Date</label>
+
+        <input
+            type="date"
+            id="date"
+        >
+
+
+        <label>Time</label>
+
+        <select id="time">
+
+            <option value="">
+                Select Time
+            </option>
+
+            <option value="09:00 AM">
+                09:00 AM
+            </option>
+
+            <option value="10:00 AM">
+                10:00 AM
+            </option>
+
+            <option value="11:00 AM">
+                11:00 AM
+            </option>
+
+            <option value="12:00 PM">
+                12:00 PM
+            </option>
+
+            <option value="02:00 PM">
+                02:00 PM
+            </option>
+
+            <option value="03:00 PM">
+                03:00 PM
+            </option>
+
+            <option value="04:00 PM">
+                04:00 PM
+            </option>
+
+            <option value="05:00 PM">
+                05:00 PM
+            </option>
+
+        </select>
+
+
+        <label>Patient</label>
+
+        <select id="patientId">
+
+            <option value="">
+                Select Patient
+            </option>
+
+        </select>
+
+
+        <label>Doctor</label>
+
+        <select id="doctorId">
+
+            <option value="">
+                Select Doctor
+            </option>
+
+        </select>
+
+
+        <button
+            id="bookButton"
+            onclick="bookAppointment()"
+        >
+            Book Appointment
+        </button>
+
+
+        <p id="message"></p>
+
+    </div>
+
+
+    <!-- ALL APPOINTMENTS -->
+
+    <div class="container">
+
+        <h2>All Appointments</h2>
+
+
+        <input
+            type="text"
+            id="searchAppointment"
+            placeholder="Search patient or doctor..."
+            oninput="searchAppointments()"
+        >
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Date</th>
+
+                    <th>Time</th>
+
+                    <th>Patient</th>
+
+                    <th>Doctor</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="appointmentBody">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+
+    <script>
+
+
+        // Store appointments
+
+        window.allAppointments = [];
+
+        window.editingAppointmentId = null;
+
+
+
+        // =========================
+        // TODAY'S DATE
+        // =========================
+
+        const today =
+            new Date()
+            .toISOString()
+            .split("T")[0];
+
+        document.getElementById("date").min = today;
+
+
+
+        // =========================
+        // LOAD DOCTORS
+        // =========================
+
+        function loadDoctors() {
+
+            fetch("/doctors")
+
+                .then(response => response.json())
+
+                .then(doctors => {
+
+                    const doctorSelect =
+                        document.getElementById("doctorId");
+
+
+                    doctorSelect.innerHTML =
+                        '<option value="">Select Doctor</option>';
+
+
+                    doctors.forEach(doctor => {
+
+                        const option =
+                            document.createElement("option");
+
+
+                        option.value =
+                            doctor.id;
+
+
+                        option.textContent =
+                            doctor.name +
+                            " - " +
+                            doctor.specialization;
+
+
+                        doctorSelect.appendChild(option);
+
+                    });
+
+                })
+
+                .catch(error => {
+
+                    console.log(
+                        "Doctor error:",
+                        error
+                    );
+
+                });
+
+        }
+
+
+
+        // =========================
+        // LOAD PATIENTS
+        // =========================
+
+        function loadPatients() {
+
+            fetch("/patients")
+
+                .then(response => response.json())
+
+                .then(patients => {
+
+                    const patientSelect =
+                        document.getElementById("patientId");
+
+
+                    patientSelect.innerHTML =
+                        '<option value="">Select Patient</option>';
+
+
+                    patients.forEach(patient => {
+
+                        const option =
+                            document.createElement("option");
+
+
+                        option.value =
+                            patient.id;
+
+
+                        option.textContent =
+                            patient.name +
+                            " - " +
+                            patient.phone;
+
+
+                        patientSelect.appendChild(option);
+
+                    });
+
+                })
+
+                .catch(error => {
+
+                    console.log(
+                        "Patient error:",
+                        error
+                    );
+
+                });
+
+        }
+
+
+
+        // =========================
+        // ADD DOCTOR
+        // =========================
+
+        function addDoctor() {
+
+    const doctor = {
+
+        name: document.getElementById("doctorName").value.trim(),
+
+        specialization:
+            document.getElementById("doctorSpecialization").value.trim()
+
+    };
+
+
+    if (doctor.name === "" || doctor.specialization === "") {
+
+        alert("Please enter doctor details");
+
+        return;
+
+    }
+
+
+    fetch("/doctors", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify(doctor)
+
+    })
+
+    .then(response => {
+
+        if (!response.ok) {
+
+            return response.text().then(message => {
+
+                throw new Error(message);
+
+            });
+
+        }
+
+        return response.json();
+
+    })
+
+    .then(data => {
+
+        document.getElementById("doctorMessage").innerText =
+            "✅ Doctor added successfully!";
+
+        document.getElementById("doctorName").value = "";
+
+        document.getElementById("doctorSpecialization").value = "";
+
+        loadDoctors();
+
+        loadDashboard();
+
+    })
+
+    .catch(error => {
+
+        if (error.message.includes("Doctor already exists")) {
+
+            document.getElementById("doctorMessage").innerText =
+                "❌ Doctor already exists!";
+
+        } else {
+
+            document.getElementById("doctorMessage").innerText =
+                "❌ Error adding doctor.";
+
+        }
+
+        console.log(error);
+
+    });
+
+}
+
+        // =========================
+        // ADD PATIENT
+        // =========================
+
+function addPatient() {
+
+    const patient = {
+
+        name: document.getElementById("patientName").value.trim(),
+
+        phone: document.getElementById("patientPhone").value.trim()
+
+    };
+
+
+    if (patient.name === "" || patient.phone === "") {
+
+        alert("Please enter patient details");
+
+        return;
+
+    }
+
+
+    fetch("/patients", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify(patient)
+
+    })
+
+    .then(response => {
+
+        if (response.status === 409) {
+
+            throw new Error("DUPLICATE_PATIENT");
+
+        }
+
+        if (!response.ok) {
+
+            throw new Error("OTHER_ERROR");
+
+        }
+
+        return response.json();
+
+    })
+
+    .then(data => {
+
+        document.getElementById("patientMessage").innerText =
+            "✅ Patient added successfully!";
+
+        document.getElementById("patientName").value = "";
+
+        document.getElementById("patientPhone").value = "";
+
+        loadPatients();
+
+        loadDashboard();
+
+    })
+
+    .catch(error => {
+
+        if (error.message === "DUPLICATE_PATIENT") {
+
+            document.getElementById("patientMessage").innerText =
+                "❌ Patient already exists!";
+
+        } else {
+
+            document.getElementById("patientMessage").innerText =
+                "❌ Error adding patient.";
+
+        }
+
+        console.log(error);
+
+    });
+
+}
+
+
+
+        // =========================
+        // BOOK / UPDATE
+        // =========================
+
+        function bookAppointment() {
+
+            const date =
+                document.getElementById(
+                    "date"
+                ).value;
+
+
+            const time =
+                document.getElementById(
+                    "time"
+                ).value;
+
+
+            const patientId =
+                document.getElementById(
+                    "patientId"
+                ).value;
+
+
+            const doctorId =
+                document.getElementById(
+                    "doctorId"
+                ).value;
+
+
+            if (date === "") {
+
+                alert(
+                    "Please select date"
+                );
+
+                return;
+
+            }
+
+
+            if (time === "") {
+
+                alert(
+                    "Please select time"
+                );
+
+                return;
+
+            }
+
+
+            if (patientId === "") {
+
+                alert(
+                    "Please select patient"
+                );
+
+                return;
+
+            }
+
+
+            if (doctorId === "") {
+
+                alert(
+                    "Please select doctor"
+                );
+
+                return;
+
+            }
+
+
+            const appointment = {
+
+                date: date,
+
+                time: time,
+
+                patientId:
+                    Number(patientId),
+
+                doctorId:
+                    Number(doctorId)
+
+            };
+
+
+            let url =
+                "/appointments";
+
+
+            let method =
+                "POST";
+
+
+            // EDIT MODE
+
+            if (
+                window.editingAppointmentId !== null
+            ) {
+
+                url =
+                    "/appointments/" +
+                    window.editingAppointmentId;
+
+
+                method =
+                    "PUT";
+
+
+                appointment.id =
+                    window.editingAppointmentId;
+
+            }
+
+
+            fetch(url, {
+
+                method: method,
+
+                headers: {
+
+                    "Content-Type":
+                        "application/json"
+
+                },
+
+                body:
+                    JSON.stringify(
+                        appointment
+                    )
+
+            })
+
+            .then(response => {
+
+                if (!response.ok) {
+
+                    return response.text()
+                        .then(message => {
+
+                            throw new Error(
+                                message
+                            );
+
+                        });
+
+                }
+
+
+                return response.json();
+
+            })
+
+            .then(data => {
+
+                if (
+                    window.editingAppointmentId !== null
+                ) {
+
+                    document.getElementById(
+                        "message"
+                    ).innerText =
+                        "Appointment updated successfully!";
+
+                } else {
+
+                    document.getElementById(
+                        "message"
+                    ).innerText =
+                        "Appointment booked successfully! Appointment ID: " +
+                        data.id;
+
+                }
+
+
+                document.getElementById(
+                    "date"
+                ).value = "";
+
+
+                document.getElementById(
+                    "time"
+                ).value = "";
+
+
+                document.getElementById(
+                    "patientId"
+                ).value = "";
+
+
+                document.getElementById(
+                    "doctorId"
+                ).value = "";
+
+
+                window.editingAppointmentId =
+                    null;
+
+
+                document.getElementById(
+                    "bookButton"
+                ).innerText =
+                    "Book Appointment";
+
+
+                loadAppointments();
+
+                loadDashboard();
+
+            })
+
+            .catch(error => {
+
+                document.getElementById(
+                    "message"
+                ).innerText =
+                    "❌ Doctor is already booked at this date and time.";
+
+                console.log(
+                    "Booking error:",
+                    error
+                );
+
+            });
+
+        }
+
+
+
+        // =========================
+        // LOAD APPOINTMENTS
+        // =========================
+
+        function loadAppointments() {
+
+            Promise.all([
+
+                fetch("/appointments")
+                    .then(response =>
+                        response.json()
+                    ),
+
+                fetch("/patients")
+                    .then(response =>
+                        response.json()
+                    ),
+
+                fetch("/doctors")
+                    .then(response =>
+                        response.json()
+                    )
+
+            ])
+
+            .then(
+                ([
+                    appointments,
+                    patients,
+                    doctors
+                ]) => {
+
+
+                    window.allAppointments =
+                        appointments;
+
+
+                    const tableBody =
+                        document.getElementById(
+                            "appointmentBody"
+                        );
+
+
+                    tableBody.innerHTML = "";
+
+
+                    appointments.forEach(
+                        appointment => {
+
+
+                            const patient =
+                                patients.find(
+                                    p =>
+                                        p.id ===
+                                        appointment.patientId
+                                );
+
+
+                            const doctor =
+                                doctors.find(
+                                    d =>
+                                        d.id ===
+                                        appointment.doctorId
+                                );
+
+
+                            const patientName =
+                                patient
+                                    ? patient.name
+                                    : "Unknown";
+
+
+                            const doctorName =
+                                doctor
+                                    ? doctor.name
+                                    : "Unknown";
+
+
+                            const row =
+                                document.createElement(
+                                    "tr"
+                                );
+
+
+                            row.innerHTML = `
+
+                                <td>
+                                    ${appointment.id}
+                                </td>
+
+                                <td>
+                                    ${appointment.date}
+                                </td>
+
+                                <td>
+                                    ${appointment.time}
+                                </td>
+
+                                <td>
+                                    ${patientName}
+                                </td>
+
+                                <td>
+                                    ${doctorName}
+                                </td>
+
+                                <td>
+
+                                    <button
+                                        class="edit-btn"
+                                        onclick="editAppointment(${appointment.id})">
+
+                                        Edit
+
+                                    </button>
+
+
+                                    <button
+                                        class="delete-btn"
+                                        onclick="cancelAppointment(${appointment.id})">
+
+                                        Cancel
+
+                                    </button>
+
+                                </td>
+
+                            `;
+
+
+                            tableBody.appendChild(
+                                row
+                            );
+
+                        }
+                    );
+
+                }
+            )
+
+            .catch(error => {
+
+                console.log(
+                    "Appointment error:",
+                    error
+                );
+
+            });
+
+        }
+
+
+
+        // =========================
+        // EDIT APPOINTMENT
+        // =========================
+
+        function editAppointment(id) {
+
+            const appointment =
+                window.allAppointments.find(
+                    appointment =>
+                        appointment.id === id
+                );
+
+
+            if (!appointment) {
+
+                alert(
+                    "Appointment not found"
+                );
+
+                return;
+
+            }
+
+
+            document.getElementById(
+                "date"
+            ).value =
+                appointment.date;
+
+
+            document.getElementById(
+                "time"
+            ).value =
+                appointment.time;
+
+
+            document.getElementById(
+                "patientId"
+            ).value =
+                appointment.patientId;
+
+
+            document.getElementById(
+                "doctorId"
+            ).value =
+                appointment.doctorId;
+
+
+            window.editingAppointmentId =
+                id;
+
+
+            document.getElementById(
+                "bookButton"
+            ).innerText =
+                "Update Appointment";
+
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: "smooth"
+
+            });
+
+        }
+
+
+
+        // =========================
+        // CANCEL APPOINTMENT
+        // =========================
+
+        function cancelAppointment(id) {
+
+            const confirmCancel =
+                confirm(
+                    "Are you sure you want to cancel this appointment?"
+                );
+
+
+            if (!confirmCancel) {
+                return;
+            }
+
+
+            fetch(
+                "/appointments/" + id,
+                {
+                    method: "DELETE"
+                }
+            )
+
+            .then(response => {
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Failed to cancel appointment"
+                    );
+
+                }
+
+
+                return response.text();
+
+            })
+
+            .then(() => {
+
+                document.getElementById(
+                    "message"
+                ).innerText =
+                    "Appointment cancelled successfully!";
+
+
+                loadAppointments();
+
+                loadDashboard();
+
+            })
+
+            .catch(error => {
+
+                console.log(
+                    "Cancel error:",
+                    error
+                );
+
+
+                document.getElementById(
+                    "message"
+                ).innerText =
+                    "Error cancelling appointment";
+
+            });
+
+        }
+
+
+
+        // =========================
+        // SEARCH
+        // =========================
+
+        function searchAppointments() {
+
+            const searchText =
+                document.getElementById(
+                    "searchAppointment"
+                ).value
+                    .toLowerCase()
+                    .trim();
+
+
+            const rows =
+                document.querySelectorAll(
+                    "#appointmentBody tr"
+                );
+
+
+            rows.forEach(row => {
+
+                const rowText =
+                    row.textContent
+                        .toLowerCase();
+
+
+                if (
+                    rowText.includes(
+                        searchText
+                    )
+                ) {
+
+                    row.style.display =
+                        "";
+
+                } else {
+
+                    row.style.display =
+                        "none";
+
+                }
+
+            });
+
+        }
+
+
+
+        // =========================
+        // DASHBOARD
+        // =========================
+
+        function loadDashboard() {
+
+
+            fetch("/doctors")
+
+                .then(response =>
+                    response.json()
+                )
+
+                .then(doctors => {
+
+                    document.getElementById(
+                        "doctorCount"
+                    ).innerText =
+                        doctors.length;
+
+                });
+
+
+            fetch("/patients")
+
+                .then(response =>
+                    response.json()
+                )
+
+                .then(patients => {
+
+                    document.getElementById(
+                        "patientCount"
+                    ).innerText =
+                        patients.length;
+
+                });
+
+
+            fetch("/appointments")
+
+                .then(response =>
+                    response.json()
+                )
+
+                .then(appointments => {
+
+                    document.getElementById(
+                        "appointmentCount"
+                    ).innerText =
+                        appointments.length;
+
+                });
+
+        }
+
+
+
+        // =========================
+        // START
+        // =========================
+
+        loadDoctors();
+
+        loadPatients();
+
+        loadAppointments();
+
+        loadDashboard();
+
+
+    </script>
+
+</body>
+
+</html>
+```
